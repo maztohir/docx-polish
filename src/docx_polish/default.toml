@@ -1,0 +1,70 @@
+# The default look. Copy the parts you want to change into docx-polish.toml in your project.
+# All sizes and positions are in points (pt).
+
+# "auto": detect Indonesian or English from the text. "id" or "en": set it yourself.
+# In an Indonesian document ("id") the English words become italic.
+language = "auto"
+
+[text]
+font = "Arial"
+size = 11
+line_spacing = 1.5
+space_before = 6
+align = "both"              # both (justified), left, right, center
+
+[headings]
+# "auto": nest the text under its heading when the chapters are numbered, else start at the margin.
+# true or false: always or never nest.
+nested = "auto"
+
+[headings.1]
+size = 12
+space_before = 12
+number_at = 0               # where the heading number starts
+text_at = 18                # where the heading text and the text below it start
+
+[headings.2]
+size = 11
+space_before = 8
+number_at = 18
+text_at = 46
+
+[headings.3]
+size = 11
+space_before = 6
+number_at = 46
+text_at = 82
+
+[lists]
+indent = 18                 # one list level
+space_before = 3
+
+[captions]
+size = 9
+labels = ["Table", "Figure", "Tabel", "Gambar"]
+
+[tables]
+restyle = true              # single line spacing, the main font, and never wider than the page
+
+[pages]
+# Lists at the front that start on a new page
+new_page_before = ["TABLE OF CONTENTS", "LIST OF TABLES", "LIST OF FIGURES", "DAFTAR ISI", "DAFTAR TABEL", "DAFTAR GAMBAR"]
+
+[cleanup]
+# true: remove bold and italic from a paragraph when ALL of its text has it. Use it when that look
+# came from a copied template paragraph and not from the writer.
+drop_full_paragraph_emphasis = false
+
+[code]
+# Paragraphs with a style name that starts like this are code. They keep their look.
+styles = ["Code", "Source Code", "HTML Preformatted", "Kode"]
+
+[pictures]
+border = 0.5
+border_color = "000000"
+max_width_px = 1600         # for the shrink command
+
+[italic]
+# Corrections, one word each: "+word" is always italic, "-word" never.
+# Your list is added to this one.
+words = ["+layer", "-amazon", "-docker", "-git", "-java", "-pacific", "-python", "-react"]

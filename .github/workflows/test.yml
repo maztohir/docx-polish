@@ -1,0 +1,46 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run pytest -v
+
+  # Install and use the tool the way a new user does, then draw the pages to look at them.
+  new-user:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          uv run python tests/sample.py id sample-id.docx
+          uv run python tests/sample.py en sample-en.docx
+          uv run python tests/sample.py en sample-plain.docx --plain
+      - run: uv tool install .
+      - run: |
+          docx-polish doctor
+          mkdir pages
+          for f in sample-id sample-en sample-plain; do
+            docx-polish all $f.docx -o $f-polished.docx
+            docx-polish refresh $f-polished.docx -o $f-polished.docx
+          done
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends libreoffice-writer poppler-utils fonts-liberation
+          soffice --headless --convert-to pdf --outdir pages sample-*.docx
+          for f in pages/*.pdf; do pdftoppm -r 60 -png "$f" "${f%.pdf}"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages
+          path: pages

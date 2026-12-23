@@ -1,0 +1,29 @@
+[project]
+name = "docx-polish"
+version = "0.1.0"
+description = "Give Word documents one clean, consistent look. A command line tool and an AI agent skill."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["lxml>=5", "pillow>=10", "PySastrawi>=1.2", "python-docx>=1.1"]
+
+[project.scripts]
+docx-polish = "docx_polish.cli:main"
+
+[project.urls]
+Repository = "https://github.com/maztohir/docx-polish"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docx_polish"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: downloads the real word lists"]
