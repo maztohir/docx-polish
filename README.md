@@ -3,7 +3,8 @@
 Give Word documents one clean, consistent look. It is a command line tool, and a skill that teaches AI
 agents to use it.
 
-You write plain content on top of any Word template. `docx-polish` then fixes the look in one step:
+Give it a Word document that you already have. **You do not need a template.** It writes a new, clean file
+and does not change your original:
 
 - one font, and the same sizes for headings, text and captions
 - text, tables and pictures lined up under their heading
@@ -12,7 +13,7 @@ You write plain content on top of any Word template. `docx-polish` then fixes th
 - a thin border around screenshots and diagrams, but not around the logo
 - **Indonesian documents: English words in italics**, as formal Indonesian writing requires
 
-The cover, sign-off pages, headers and footers of your template stay as they are.
+The cover, sign-off pages, headers and footers of your document stay as they are.
 
 ## Install
 
@@ -50,7 +51,8 @@ docx-polish refresh report-clean.docx -o final.docx --pdf final.pdf
 | `diagram` | Draws a Mermaid `.mmd` file as PNG | Node.js |
 | `check` | Finds errors that make Word say "unreadable content" | any OS |
 
-Add `--template template.docx` to `all`, `border` or `shrink` to leave the template's own pictures alone.
+Optional: if your document was made from a template, add `--template template.docx` to `all`, `border` or
+`shrink`. The template's own pictures, such as a logo, then stay as they are.
 
 ## Indonesian documents
 
@@ -86,10 +88,14 @@ All settings are in [default.toml](src/docx_polish/default.toml).
   numbered Heading 1, or the first Heading 1 when none is numbered.
 - `.docx`, not `.doc`.
 
-## Fill a template from Python
+## Optional: make a new document from an old one
 
-`docx_polish.template` has helpers to copy a template's own paragraphs and tables and put your text in
-them. See the example at the top of [template.py](src/docx_polish/template.py).
+Skip this part if you only want to clean up a document that you have.
+
+Use it to write a **new** document with the same cover and styles as an old one. The Python helpers in
+`docx_polish.template` copy the paragraphs and tables of the old document and put your text in them. See the
+example at the top of [template.py](src/docx_polish/template.py). An AI agent with the skill can do this for
+you: *"Use old-report.docx as a template for a new report about ..."*
 
 ## Tests
 
