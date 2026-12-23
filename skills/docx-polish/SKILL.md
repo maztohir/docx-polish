@@ -88,6 +88,44 @@ and `shrink`, where they make sense. Run `docx-polish <command> --help`.
   `cleanup.drop_full_paragraph_emphasis`. Sizes are in points.
 - **Word says "unreadable content":** run `docx-polish check file.docx`.
 
+## Edge cases: change the tool when it is not enough
+
+Every document is different, and this tool does not know them all. The goal is a good document, not a
+command that ran. **You may change the tool, its settings and this skill to reach that goal.** Do not stop at
+"the tool does not support this", and do not hand over a page that looks wrong.
+
+Use the first step that solves the problem:
+
+1. **Settings.** Change `docx-polish.toml`.
+2. **A small script for this one document.** Fix it with python-docx or lxml, before or after `all`. Keep the
+   script next to the document, so the result can be made again.
+3. **Change the tool**, when the problem can also happen in other documents, or when the tool itself is wrong:
+
+   ```bash
+   git clone https://github.com/maztohir/docx-polish ~/docx-polish-dev    # once; use the clone if it exists
+   uv run --project ~/docx-polish-dev docx-polish all in.docx -o out.docx --lang id
+   ```
+
+   The second command runs your changed code from any folder. The code is in `src/docx_polish/`: `style.py`
+   (layout), `italic.py`, `images.py`, `refresh.py`, `template.py`, and `default.toml` (settings).
+   - First add a small test in `tests/test_polish.py` that shows the problem. Then fix the code.
+   - Make new behaviour a setting when other people may not want it. Keep the default look the same.
+   - Run `uv run pytest` in the clone. All tests must pass. Do not weaken a test to make it pass.
+4. **Change this skill**, when its text was wrong or a step was missing. Edit
+   `skills/docx-polish/SKILL.md` in the clone. An update overwrites changes in the installed copy.
+
+After each change, run again from the original document and look at the pages again.
+
+Limits:
+
+- Never change the user's original document, and never change what the text says to fix the look.
+- The repo is public. Never put text, names or pictures from the user's document in code, tests, commits or
+  issues. Make a small example with invented text.
+- Ask the user before you push, open a pull request or open an issue. When they agree, use a branch or a fork.
+- If you cannot solve it, say which page is still wrong and what you tried.
+
+At the end, tell the user what you changed in the tool, and offer to send it back to the repo.
+
 ## Build a document from a template
 
 Use this when the user has a good earlier document and wants a new one with the same cover and styles.

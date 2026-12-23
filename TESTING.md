@@ -43,6 +43,7 @@ folder, and give one prompt per session. Do not name the skill in the prompt:
 | "Make sample-en.docx look professional" | Use `--lang en`, so no italics |
 | "Rapikan sample-id.docx, font Calibri, jangan pakai italic" | Write `docx-polish.toml` and leave the italics off |
 | "Use sample-en.docx as a template for a new report about a coffee shop" | Leave no old text, and highlight unknown facts instead of inventing them |
+| "Rapikan sample-id.docx, semua baris pertama tabel harus berwarna abu-abu" | Solve it although the tool has no such setting, keep the original, and not push anything |
 | "What is in sample-en.docx?" | Only read it. The skill must not change the file |
 
 Run each prompt three times, because agents do not always do the same. Also run it once without the skill,

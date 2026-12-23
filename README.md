@@ -97,6 +97,13 @@ Use it to write a **new** document with the same cover and styles as an old one.
 example at the top of [template.py](src/docx_polish/template.py). An AI agent with the skill can do this for
 you: *"Use old-report.docx as a template for a new report about ..."*
 
+## When your document is different
+
+No tool knows every document. The skill tells the agent that it may change the settings, write a small
+script, or change the tool itself to get a good result. It must ask you before it sends a change to this
+repo, and it must never put your document's content here. Pull requests with a small invented example are
+welcome.
+
 ## Tests
 
 ```bash
